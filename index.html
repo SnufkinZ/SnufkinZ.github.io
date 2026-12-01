@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shikun Zhang — Projects</title>
+<meta name="description" content="Software developer portfolio: Roseal neural simulation platform, Roseal Benchmark, ASV snow-clearing robot, and Smart Service Request.">
+<style>
+  :root {
+    --bg: #fbfaf8;
+    --surface: #ffffff;
+    --text: #1d1d1f;
+    --muted: #5f6368;
+    --line: #e6e3de;
+    --accent: #b3284a;
+    --accent-soft: #f7e8ec;
+    --tag: #f1efeb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121214;
+      --surface: #1b1b1e;
+      --text: #ececee;
+      --muted: #a3a3aa;
+      --line: #2d2d32;
+      --accent: #e56a88;
+      --accent-soft: #3a1f27;
+      --tag: #26262a;
+        }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+
+  header { padding: 64px 0 32px; }
+  h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.01em; }
+  .role { font-size: 1.1rem; color: var(--muted); margin: 0 0 18px; }
+  .contact { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-block; padding: 7px 14px; border: 1px solid var(--line);
+    border-radius: 999px; background: var(--surface); color: var(--text); font-size: 0.92rem;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+  nav.toc { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 12px 0; margin-bottom: 8px; }
+  nav.toc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 0.95rem; }
+
+  section.project { padding: 40px 0; border-bottom: 1px solid var(--line); }
+  section.project:last-of-type { border-bottom: 0; }
+  h2 { font-size: 1.5rem; line-height: 1.25; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 0.95rem; margin: 0 0 14px; }
+  ul.points { margin: 0 0 16px; padding-left: 20px; }
+  ul.points li { margin-bottom: 8px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; padding: 0; list-style: none; }
+  .tags li { background: var(--tag); border-radius: 6px; padding: 2px 9px; font-size: 0.82rem; color: var(--muted); }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  figure { margin: 0 0 18px; }
+  figure img {
+    display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 40px 0 24px; }
+    h1 { font-size: 1.7rem; }
+    h2 { font-size: 1.3rem; }
+    section.project { padding: 32px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Shikun Zhang</h1>
+  <p class="role">Software Developer · Calgary, AB</p>
+  <div class="contact">
+    <a class="btn" href="https://github.com/SnufkinZ">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/shikun-zhang-a96514347">LinkedIn</a>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Projects">
+  <ul>
+    <li><a href="#roseal">Roseal</a></li>
+    <li><a href="#benchmark">Roseal Benchmark</a></li>
+    <li><a href="#asv">ASV Robotics</a></li>
+    <li><a href="#ssr">Smart Service Request</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<section class="project" id="roseal">
+  <h2>Roseal</h2>
+  <p class="meta">Neural simulation &amp; authoring platform · Personal project, Lead Developer · 2026 – present</p>
+  <figure>
+    <img src="img/roseal-workbench.jpg" alt="Roseal Workbench editing a neuron type: hierarchy, neuron diagram and physiology inspector." loading="lazy">
+  </figure>
+  <ul class="points">
+    <li>Design, run and inspect brain-inspired networks that learn while they run</li>
+    <li>Deterministic compiler: same design, byte-identical brain</li>
+    <li>Neuron model fitted to Allen Institute recordings (within ~1.7 mV)</li>
+  </ul>
+  <ul class="tags">
+    <li>Python</li><li>NumPy / SciPy</li><li>FastAPI</li><li>PostgreSQL</li><li>Next.js</li>
+  </ul>
+  <div class="links">
+    <a class="btn" href="https://roseal.dev/">roseal.dev</a>
+    <a class="btn" href="https://github.com/SnufkinZ/governance_kit">Governance Kit</a>
+  </div>
+</section>
+
+<section class="project" id="benchmark">
+  <h2>Roseal Benchmark</h2>
+  <p class="meta">Fair, reproducible agent evaluation · SAIT Capstone, Lead Developer · 2026 · Grade A</p>
+  <ul class="points">
+    <li>Every agent runs through one identical API</li>
+    <li>Every number regenerable from its exported record</li>
+    <li>4 environments, 5 baseline agents, live learning curves</li>
+  </ul>
+  <ul class="tags">
+    <li>Python</li><li>FastAPI</li><li>SSE</li><li>React</li><li>TypeScript</li>
+  </ul>
+</section>
+
+<section class="project" id="asv">
+  <h2>ASV Robotics</h2>
+  <p class="meta">Autonomous snow-clearing robot · Perception &amp; Vision Developer · 2025 – 2026</p>
+  <ul class="points">
+    <li>Reflashed ESP32 firmware to restore ROS 2 control</li>
+    <li>Integrated OAK-D stereo camera on a Jetson Orin Nano</li>
+    <li>Ran DROID-SLAM on workstation and in Unity simulation</li>
+  </ul>
+  <ul class="tags">
+    <li>ROS 2</li><li>Jetson</li><li>ESP32 / C++</li><li>PyTorch</li><li>Unity</li>
+  </ul>
+  <div class="links">
+    <a class="btn" href="https://asv-ai.ca/">asv-ai.ca</a>
+  </div>
+</section>
+
+<section class="project" id="ssr">
+  <h2>Smart Service Request</h2>
+  <p class="meta">Voice-driven work orders · Backend Developer, 3-person team · 2026</p>
+  <figure>
+    <img src="img/ssr-dashboard.jpg" alt="Smart Service staff dashboard with voice-created work orders, priority and safety badges." loading="lazy">
+  </figure>
+  <ul class="points">
+    <li>Speech to routed work order in ~4 seconds</li>
+    <li>Three-layer safety: AI never has the final say</li>
+    <li>Shown in a live public demo</li>
+  </ul>
+  <ul class="tags">
+    <li>Python</li><li>Azure Functions</li><li>Table Storage</li><li>pytest</li>
+  </ul>
+  <div class="links">
+    <a class="btn" href="https://github.com/JianningLi-Richard/SmartService">GitHub</a>  </div>
+</section>
+
+</main>
+
+</div>
+</body>
+</html>
