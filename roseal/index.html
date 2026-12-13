@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roseal — Technical Details</title>
+<meta name="description" content="Roseal: a multi-compartment neural simulation platform. Model, validation against real recordings, performance, learning experiments and engineering.">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <a class="back" href="../#roseal">← All projects</a>
+  <h1>Roseal</h1>
+  <p class="meta">Multi-compartment neural simulation platform · Lead Developer, 3-person team · 2026 – present</p>
+  <div class="links">
+    <a class="btn primary" href="https://roseal.dev/demo">Live demo</a>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <ul>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#principles">Principles</a></li>
+    <li><a href="#model">Model</a></li>
+    <li><a href="#validation">Validation</a></li>
+    <li><a href="#performance">Performance</a></li>
+    <li><a href="#learning">Learning</a></li>
+    <li><a href="#engineering">Engineering</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<section class="detail" id="overview">
+  <h2>Overview</h2>
+  <p class="headline">Roseal simulates neurons from physical equations, to test whether a brain-like network can keep learning through local rules alone.</p>
+  <p>Roseal sits between two lines of work. Detailed neural simulations stay close to biology but are rarely used to learn tasks; AI networks learn tasks but reduce neurons to abstract point units. Roseal keeps the mechanisms that plausibly matter for learning, such as active dendrites, ion channels and synaptic conductances, and drops detail such as individual spines and intracellular diffusion, so that cells stay cheap enough to build networks.</p>
+  <p>An earlier version learned a two-armed bandit task, but broke down once the network had to generate its own reward signal. I traced the failure to the neuron model itself: its mechanisms did not interact through shared physical quantities, and many behaviours were imposed by rules instead of emerging from currents and voltage. I rebuilt the neuron from the membrane up and validated it against real recordings and classic experiments.</p>
+  <p><strong>My role.</strong> I lead a three-person team and work across the whole system: the architecture, the biological research and modelling, the simulator and the front end. One teammate builds front-end pages; another builds networks on the platform.</p>
+</section>
+
+<section class="detail" id="principles">
+  <h2>Principles</h2>
+  <p class="headline">Behaviour should grow out of shared physical processes, not out of rules written for each case.</p>
+  <ul class="points">
+    <li><strong>No island mechanisms.</strong> Every mechanism acts through shared quantities such as voltage, current and conductance, so its effects reach the rest of the system. A hard limit is allowed only for a genuine physical lockout, such as the absolute refractory period.</li>
+    <li><strong>No compensating parameters.</strong> A parameter is never tuned to hide an error elsewhere. When a fix seems to need one, the missing mechanism is the real problem.</li>
+    <li><strong>Biology is evidence, not authority.</strong> Each mechanism is grounded in measurements, with its source, its simplifications and the alternatives that were rejected. When a textbook value and a raw recording disagree, the disagreement is recorded, not hidden.</li>
+    <li><strong>Narrow interfaces.</strong> Modules talk only through small, defined interfaces, so each part can be tested and replaced on its own.</li>
+  </ul>
+</section>
+
+<section class="detail" id="model">
+  <h2>Model</h2>
+  <p class="headline">Each neuron is a short chain of compartments, each one obeying the same current-balance equation in physical units.</p>
+  <p>Three cortical cell types are implemented. The layer-5 (L5) pyramidal cell has seven compartments: soma, proximal dendrite, four trunk compartments and the apical tuft. Layer-2/3 pyramidal cells and fast-spiking (PV) interneurons have two: soma and proximal dendrite. The simulator advances every cell with a fixed step of 0.2 ms; the seven-compartment chain is solved implicitly with TR-BDF2, and the two-compartment cells with an exact solution of their linear system.</p>
+
+  <figure class="cell" aria-label="Seven-compartment L5 pyramidal cell">
+    <ol class="chain">
+      <li><strong>Soma</strong><span>spike threshold, subthreshold Na⁺, AHP, <i>I</i><sub>h</sub></span></li>
+      <li><strong>Proximal</strong><span>Na⁺, Ca²⁺, K⁺, SK, <i>I</i><sub>h</sub></span></li>
+      <li><strong>Trunk ×4</strong><span>Ca²⁺, K⁺, SK, <i>I</i><sub>h</sub>; no Na⁺</span></li>
+      <li><strong>Apical tuft</strong><span>Ca²⁺, K⁺, SK, <i>I</i><sub>h</sub>, NMDA synapses</span></li>
+    </ol>
+    <figcaption>Figure 1. The L5 cell as a chain of coupled compartments. L2/3 and PV cells use only the first two.</figcaption>
+  </figure>
+
+  <p>Every compartment <i>i</i> obeys capacitive current balance:</p>
+  <p class="eq"><i>C<sub>i</sub></i> d<i>V<sub>i</sub></i>/d<i>t</i> = <i>I</i><sub>syn,<i>i</i></sub> − <i>g</i><sub>L,<i>i</i></sub>(<i>V<sub>i</sub></i> − <i>E</i><sub>L,<i>i</i></sub>) − Σ<sub><i>k</i></sub> <i>I</i><sub><i>k</i>,<i>i</i></sub> − Σ<sub><i>j</i></sub> <i>g</i><sub>c,<i>ij</i></sub>(<i>V<sub>i</sub></i> − <i>V<sub>j</sub></i>),&nbsp;&nbsp; <i>I</i><sub>syn</sub> = <i>g</i><sub>syn</sub>(<i>E</i><sub>syn</sub> − <i>V</i>)</p>
+  <p>The terms are synaptic input, leak, the compartment's ion-channel currents, and axial coupling to neighbouring compartments.</p>
+
+  <h3 class="sub">Spikes without a voltage reset</h3>
+  <p>A spike is a threshold event that does not overwrite the voltage. Each spike lowers fast Na⁺ availability <i>h</i>, which raises the effective threshold, <i>θ</i>(<i>t</i>) = <i>θ</i><sub>0</sub> − <i>κ</i> ln <i>h</i>, and adds to outward after-hyperpolarization conductances with several time constants. Recovery and spike-frequency adaptation therefore come from membrane currents, not from a rule. The absolute refractory period (1 ms by default) blocks firing but never discards arriving input.</p>
+
+  <h3 class="sub">Dendrites and synapses</h3>
+  <p>Synapses are conductances with their own reversal potentials, so inhibition can subtract or shunt depending on where it lands. Each somatic spike sends a delayed charge to the apical tuft, standing in for the back-propagating action potential; it weakens with repeated spikes and recovers over about 200 ms. The tuft's synaptic segments combine local voltage-assisted activation with the voltage-dependent Mg²⁺ block of NMDA receptors (Jahr &amp; Stevens, 1990). Without transmitter their output is zero, so the cell's own spike echoes cannot open this pathway.</p>
+</section>
+
+<section class="detail" id="validation">
+  <h2>Validation</h2>
+  <p class="headline">The rebuilt L5 cell reproduces a signature behaviour of real L5 neurons: it bursts only when its two ends receive input together.</p>
+  <figure class="chart">
+    <a href="../img/roseal-bac-traces.svg"><img src="../img/roseal-bac-traces.svg" alt="Voltage at the soma and apical tuft in three conditions: apical input alone gives no spike, somatic input alone gives one spike, both together give a dendritic plateau and three spikes." loading="lazy"></a>
+    <figcaption>Figure 2. One noise-free run of the production engine, with eight presynaptic cells wired onto the apical tuft. Apical input alone: 0 spikes. Somatic input alone: 1 spike. Both together: an apical Ca²⁺ plateau and 3 spikes. Spikes are events without an explicit waveform, so they are marked by ticks above each panel.</figcaption>
+  </figure>
+
+  <h3 class="sub">Calibration</h3>
+  <p>The somatic membrane of each cell type was fitted to whole-cell recordings from the Allen Cell Types Database (mouse L5 Sim1, L2/3 Cux2 and a provisional PV cell). The L5 soma was also scored on behaviour features against a population of 21 recorded cells of the same type; with the full dendritic tree attached, it stays within that population's range. Dendritic channels follow the rat L5 model of Hay et al. (2011).</p>
+
+  <h3 class="sub">Tests on the production engine</h3>
+  <table class="data">
+    <thead><tr><th>Test</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>Paired somatic and apical input (BAC firing), 20 noise seeds</td><td>3 spikes, 9.9 ms apart; dendritic plateau 38.8 ms wide that ends on its own</td></tr>
+      <tr><td>Weak apical context, silent on its own, arriving before the main input</td><td>Raises the response from 1 spike to 3 when it leads by 5–20 ms; no effect at 50 ms</td></tr>
+      <tr><td>Inhibition arriving before the main input</td><td>The main input must be stronger to fire the cell, the more so the longer inhibition has been on; the effect fades within 10–20 ms after inhibition ends</td></tr>
+      <tr><td>Fast somatic trains, no apical input</td><td>A fast enough train of somatic spikes alone (about 180 Hz) triggers a dendritic Ca²⁺ event, as in real L5 cells</td></tr>
+      <tr><td>Small excitatory–inhibitory circuit</td><td>Removing the inhibitory cells raises firing under the strongest input from about 34 to 51 spikes/s</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub">Robustness</h3>
+  <p>On the research reference implementation, which produces the same spike events as the production engine, pairing lowers the apical input needed to trigger a burst by a factor of 2.24 (Larkum et al., 1999, report about 2). Each of 22 single-parameter changes of ±10% still gives a burst that ends on its own.</p>
+
+  <h3 class="sub">Known gaps</h3>
+  <p>Two behaviours still differ from rat data. Stronger apical input shifts the firing-rate curve instead of making it steeper (Larkum et al., 2004), and blocking SK channels in the tuft lengthens the dendritic event where rat cells shorten it (Bock et al., 2019). A two-compartment reconstruction of the 2004 model, built in the same codebase, does produce the steeper curve, which narrows down where the full cell loses it.</p>
+</section>
+
+<section class="detail" id="performance">
+  <h2>Performance</h2>
+  <p class="headline">With seven compartments per cell and a 0.2 ms step, a thousand L5 cells already run within an order of magnitude of real time on one laptop core.</p>
+  <table class="data">
+    <thead><tr><th>Cells</th><th>Time per 0.2 ms step</th><th>Against real time</th></tr></thead>
+    <tbody>
+      <tr><td>1,000 L5 cells</td><td>1.85 ms</td><td>about 9× slower</td></tr>
+      <tr><td>5,000 L5 cells</td><td>7.67 ms</td><td>about 38× slower</td></tr>
+      <tr><td>1,000 mixed cells (200 L5, 600 L2/3, 200 PV)</td><td>1.21 ms</td><td>about 6× slower</td></tr>
+    </tbody>
+  </table>
+  <p>Measured on one core of an Apple M4 (MacBook Air), in Python and NumPy, for cells with background noise and no synapses. Each L5 cell holds 445 bytes of state.</p>
+</section>
+
+<section class="detail" id="learning">
+  <h2>Learning</h2>
+  <p class="headline">The earlier model learned a two-armed bandit with reversal, online and without gradient descent.</p>
+  <figure>
+    <a href="../img/roseal-bench.jpg"><img src="../img/roseal-bench.jpg" alt="Benchmark page: two slot machines and a curve rising from 50% to 100% correct choices over 200 trials." loading="lazy"></a>
+    <figcaption>Figure 3. The earlier model in Agent Benchmark, finding the better of two slot machines.</figcaption>
+  </figure>
+  <p>The earlier network learned which of two slot machines pays more, and switched when the payouts were swapped, while the environment supplied the dopamine-like reward signal. Learning ran through local plasticity alone. Learning has not yet been rerun on the rebuilt cells.</p>
+  <p>Experiments run in Agent Benchmark, which connects every agent through one API, records every run, and draws learning curves live, so a brain and a standard reinforcement-learning baseline are compared under identical conditions.</p>
+</section>
+
+<section class="detail" id="engineering">
+  <h2>Engineering</h2>
+  <p class="headline">The platform is built so that every result can be traced to the code, the design and the record that produced it.</p>
+  <ul class="points">
+    <li><strong>Workbench.</strong> Brains are designed in a web workbench from reusable parts: cell types, morphologies, prefabricated circuits and whole compositions.</li>
+    <li><strong>Deterministic compiler.</strong> A design compiles into a brain with a fixed identity and seeded noise, so the same design and seed give the same run, and a saved brain resumes exactly from a snapshot or checkpoint.</li>
+    <li><strong>Behaviour fingerprints.</strong> Each mechanism has a small probe whose recorded behaviour is re-run in the test suite, so a change that alters behaviour is caught even when every unit test passes.</li>
+    <li><strong>Documentation-driven workflow.</strong> Design documents own the code they describe, and CI fails when code changes without its document. The workflow is published separately as the <a href="https://github.com/SnufkinZ/governance_kit">Governance Kit</a>.</li>
+    <li><strong>Working with AI agents.</strong> I set the research direction, the hypotheses and every key decision. AI agents implement code and run batches of experiments from written briefs, and I check each result against its saved record before it is accepted.</li>
+  </ul>
+  <ul class="tags">
+    <li>Python</li><li>NumPy / SciPy</li><li>FastAPI</li><li>PostgreSQL</li><li>Next.js</li><li>Three.js</li>
+  </ul>
+</section>
+
+</main>
+
+</div>
+</body>
+</html>

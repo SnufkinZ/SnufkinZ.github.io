@@ -4,78 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shikun Zhang — Projects</title>
-<meta name="description" content="Software developer portfolio: Roseal neural simulation platform, Roseal Benchmark, ASV snow-clearing robot, and Smart Service Request.">
-<style>
-  :root {
-    --bg: #fbfaf8;
-    --surface: #ffffff;
-    --text: #1d1d1f;
-    --muted: #5f6368;
-    --line: #e6e3de;
-    --accent: #b3284a;
-    --accent-soft: #f7e8ec;
-    --tag: #f1efeb;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #121214;
-      --surface: #1b1b1e;
-      --text: #ececee;
-      --muted: #a3a3aa;
-      --line: #2d2d32;
-      --accent: #e56a88;
-      --accent-soft: #3a1f27;
-      --tag: #26262a;
-        }
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
-
-  header { padding: 64px 0 32px; }
-  h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.01em; }
-  .role { font-size: 1.1rem; color: var(--muted); margin: 0 0 18px; }
-  .contact { display: flex; flex-wrap: wrap; gap: 10px; }
-  .btn {
-    display: inline-block; padding: 7px 14px; border: 1px solid var(--line);
-    border-radius: 999px; background: var(--surface); color: var(--text); font-size: 0.92rem;
-  }
-  .btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
-
-  nav.toc { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 12px 0; margin-bottom: 8px; }
-  nav.toc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 0.95rem; }
-
-  section.project { padding: 40px 0; border-bottom: 1px solid var(--line); }
-  section.project:last-of-type { border-bottom: 0; }
-  h2 { font-size: 1.5rem; line-height: 1.25; margin: 0 0 6px; }
-  .meta { color: var(--muted); font-size: 0.95rem; margin: 0 0 14px; }
-  ul.points { margin: 0 0 16px; padding-left: 20px; }
-  ul.points li { margin-bottom: 8px; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; padding: 0; list-style: none; }
-  .tags li { background: var(--tag); border-radius: 6px; padding: 2px 9px; font-size: 0.82rem; color: var(--muted); }
-  .links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  figure { margin: 0 0 18px; }
-  figure img {
-    display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line);
-    background: var(--surface);
-  }
-
-  @media (max-width: 600px) {
-    header { padding: 40px 0 24px; }
-    h1 { font-size: 1.7rem; }
-    h2 { font-size: 1.3rem; }
-    section.project { padding: 32px 0; }
-  }
-</style>
+<meta name="description" content="Software developer portfolio: Roseal neural simulation platform, Agent Benchmark, ASV snow-clearing robot, and Smart Service Request.">
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
 <div class="wrap">
@@ -85,14 +15,15 @@
   <p class="role">Software Developer · Calgary, AB</p>
   <div class="contact">
     <a class="btn" href="https://github.com/SnufkinZ">GitHub</a>
-    <a class="btn" href="https://www.linkedin.com/in/shikun-zhang-a96514347">LinkedIn</a>
+    <a class="btn" href="https://www.linkedin.com/in/shikun-zhang-dev">LinkedIn</a>
   </div>
 </header>
 
 <nav class="toc" aria-label="Projects">
   <ul>
     <li><a href="#roseal">Roseal</a></li>
-    <li><a href="#benchmark">Roseal Benchmark</a></li>
+    <li><a href="#benchmark">Agent Benchmark</a></li>
+    <!-- <li><a href="#berrycubby">BerryCubby</a></li> -->
     <li><a href="#asv">ASV Robotics</a></li>
     <li><a href="#ssr">Smart Service Request</a></li>
   </ul>
@@ -102,44 +33,165 @@
 
 <section class="project" id="roseal">
   <h2>Roseal</h2>
-  <p class="meta">Neural simulation &amp; authoring platform · Personal project, Lead Developer · 2026 – present</p>
+  <p class="meta">Research platform for intelligence and complexity science · Lead Developer, 3-person team · 2026 – present</p>
+  <p class="headline">A simulation platform that models real neurons as multi-compartment, conductance-based cells, to test whether local biological rules can support online learning.</p>
+  <p class="lead">Most AI is trained offline and then frozen. A brain has no global trainer: each neuron follows local rules, and the whole keeps learning. Roseal tests whether those rules are enough, and makes every neuron observable.</p>
   <figure>
-    <img src="img/roseal-workbench.jpg" alt="Roseal Workbench editing a neuron type: hierarchy, neuron diagram and physiology inspector." loading="lazy">
+    <video class="hero" src="img/roseal-network.mp4" poster="img/roseal-net.jpg" autoplay muted loop playsinline controls aria-label="A network of about six hundred neurons running; neurons light up when they fire."></video>
+    <figcaption>A 611-neuron network running in Roseal. Each dot is a neuron and lights up when it fires.</figcaption>
   </figure>
-  <ul class="points">
-    <li>Design, run and inspect brain-inspired networks that learn while they run</li>
-    <li>Deterministic compiler: same design, byte-identical brain</li>
-    <li>Neuron model fitted to Allen Institute recordings (within ~1.7 mV)</li>
-  </ul>
+  <div class="steps">
+    <figure>
+      <a href="img/roseal-design.jpg"><img src="img/roseal-design.jpg" alt="Roseal Workbench in design mode, showing a brain's parts, a 3D view and the inspector." loading="lazy"></a>
+      <figcaption><strong>Build.</strong> Design a brain from reusable parts in the Workbench.</figcaption>
+    </figure>
+    <figure>
+      <a href="img/roseal-bench.jpg"><img src="img/roseal-bench.jpg" alt="Benchmark page: two slot machines and a curve rising from 50% to 100% correct choices over 200 trials." loading="lazy"></a>
+      <figcaption><strong>Learn.</strong> A small brain finds the better slot machine, from chance to 100% in this run.</figcaption>
+    </figure>
+    <figure class="chart">
+      <a href="img/roseal-bac-traces.svg"><img src="img/roseal-bac-traces.svg" alt="Voltage plots of one model neuron: input to both ends of the cell together triggers a burst of three spikes." loading="lazy"></a>
+      <figcaption><strong>Validate.</strong> Check single neurons against real experiments: input to both ends of the cell triggers a burst.</figcaption>
+    </figure>
+  </div>
+  <h3 class="sub">How we work</h3>
+  <ol class="flow" aria-label="Research workflow">
+    <li><span>Papers &amp; recordings</span></li>
+    <li><span>Single-cell model</span></li>
+    <li><span>Match real experiments</span></li>
+    <li><span>Build networks</span></li>
+    <li><span>Test learning</span></li>
+  </ol>
+  <div class="how">
+    <div>
+      <h4>Principles</h4>
+      <p>Behaviour should emerge from local rules, not hard-coded limits. Every mechanism needs a biological counterpart, and no parameter is tuned to hide an error somewhere else.</p>
+      <a href="roseal/#principles">More →</a>
+    </div>
+    <div>
+      <h4>Modeling</h4>
+      <p>We build each neuron from published measurements: one ion channel at a time, in physical units, with a recorded reason, source and rejected alternatives for every mechanism.</p>
+      <a href="roseal/#model">More →</a>
+    </div>
+    <div>
+      <h4>Experiments</h4>
+      <p>Models are judged against real recordings and classic experiments, across many random seeds, with pass criteria fixed before the verdict run and one stimulus held back as a blind test.</p>
+      <a href="roseal/#validation">More →</a>
+    </div>
+    <div>
+      <h4>Testing</h4>
+      <p>Design documents own the code they describe, and CI fails when the code changes without its document, so the system never quietly drifts from its design. Every result can be regenerated from its saved record.</p>
+      <a href="roseal/#engineering">More →</a>
+    </div>
+  </div>
   <ul class="tags">
     <li>Python</li><li>NumPy / SciPy</li><li>FastAPI</li><li>PostgreSQL</li><li>Next.js</li>
   </ul>
   <div class="links">
-    <a class="btn" href="https://roseal.dev/">roseal.dev</a>
+    <a class="btn primary" href="https://roseal.dev/demo">Live demo</a>
+    <a class="btn" href="roseal/">Technical details</a>
     <a class="btn" href="https://github.com/SnufkinZ/governance_kit">Governance Kit</a>
   </div>
+  <ul class="jump">
+    <li class="label">Jump to</li>
+    <li><a href="roseal/#model">Model</a></li>
+    <li><a href="roseal/#validation">Validation</a></li>
+    <li><a href="roseal/#performance">Performance</a></li>
+    <li><a href="roseal/#learning">Learning</a></li>
+    <li><a href="roseal/#engineering">Engineering</a></li>
+  </ul>
 </section>
 
 <section class="project" id="benchmark">
-  <h2>Roseal Benchmark</h2>
-  <p class="meta">Fair, reproducible agent evaluation · SAIT Capstone, Lead Developer · 2026 · Grade A</p>
-  <ul class="points">
-    <li>Every agent runs through one identical API</li>
-    <li>Every number regenerable from its exported record</li>
-    <li>4 environments, 5 baseline agents, live learning curves</li>
-  </ul>
+  <h2>Agent Benchmark</h2>
+  <p class="meta">Fair, reproducible agent evaluation · SAIT Capstone, Lead Developer, 2-person team · 2026</p>
+  <p class="headline">An evaluation platform where learning agents, from classic reinforcement-learning baselines to Roseal, compete under identical conditions, so every result is fair and can be regenerated.</p>
+  <p class="lead">Comparisons between learning agents are easy to get wrong: one agent gets a private shortcut, another is tuned by hand, and a result changes with the random seed. This platform makes fairness and reproducibility part of its structure instead of a matter of discipline. It is how Roseal's learning is tested: Roseal connects through the same interface as every other agent, and the learning test in the <a href="https://roseal.dev/demo">Roseal live demo</a> runs here.</p>
+  <figure>
+    <video class="hero full" src="img/bench-live.mp4" poster="img/bench-live.jpg" autoplay muted loop playsinline controls aria-label="A live run: the reward curve rises, drops when the payouts swap at trial 100, then recovers."></video>
+    <figcaption>A live run. Roseal learns which slot machine pays more; at trial 100 the payouts swap, its reward collapses, and it learns again.</figcaption>
+  </figure>
+  <div class="steps">
+    <figure>
+      <a href="img/bench-setup.jpg"><img class="top" src="img/bench-setup.jpg" alt="Task variants in the experiment form, from a deterministic two-armed bandit to multi-reversal, drifting payouts and delayed reward." loading="lazy"></a>
+      <figcaption><strong>Set up.</strong> Pick a task variant, an agent and its settings. The form is generated from each component's own schema.</figcaption>
+    </figure>
+    <figure>
+      <a href="img/bench-compare.jpg"><img class="fit" src="img/bench-compare.jpg" alt="Comparison chart: mean reward of Roseal and an epsilon-greedy agent over repeated runs, with shaded spread, dropping at the reversal and recovering." loading="lazy"></a>
+      <figcaption><strong>Compare.</strong> Roseal against a classic ε-greedy learner on the same seeds. Bands show the spread across repeats.</figcaption>
+    </figure>
+    <figure>
+      <a href="img/bench-brain.jpg"><img class="fit beige" src="img/bench-brain.jpg" alt="Roseal's trace viewer: input neurons on the left connect to a decision group on the right, with two action neurons in orange." loading="lazy"></a>
+      <figcaption><strong>Inspect.</strong> Open Roseal's neurons for any trial. They are shown, never scored.</figcaption>
+    </figure>
+  </div>
+  <h3 class="sub">How it stays fair</h3>
+  <div class="how">
+    <div>
+      <h4>One interface for every agent</h4>
+      <p>Every agent sees the same observations, actions, rewards and trial schedule through one narrow API. No agent gets a private channel or tuning inside the platform.</p>
+    </div>
+    <div>
+      <h4>Paired seeds</h4>
+      <p>In a comparison, every agent faces the identical random sequence, so any difference comes from the agents' own choices. A step replay shows them side by side.</p>
+    </div>
+    <div>
+      <h4>Behaviour only</h4>
+      <p>Scores come from what an agent does, never from how it works inside. Roseal's neural activity is there to inspect, and cannot enter a metric.</p>
+    </div>
+    <div>
+      <h4>Every number regenerable</h4>
+      <p>Each run exports its environment, seeds, agent configuration and full trial log. Any chart can be rebuilt from that record, and any run can be reproduced with one click.</p>
+    </div>
+  </div>
+  <p class="note">Tasks range from a two-armed slot machine to gridworld navigation. Adding a task takes one new package; agents and the runner do not change.</p>
   <ul class="tags">
     <li>Python</li><li>FastAPI</li><li>SSE</li><li>React</li><li>TypeScript</li>
   </ul>
 </section>
 
+<!-- BerryCubby: reserved slot. Uncomment this section and its nav entry when the content is ready.
+<section class="project" id="berrycubby">
+  <h2>BerryCubby</h2>
+  <p class="meta">AI companion that builds its own app · Solo Developer · 2026</p>
+  <p class="headline"></p>
+  <p class="lead"></p>
+  <figure>
+    <a href="img/berrycubby.jpg"><img src="img/berrycubby.jpg" alt="" loading="lazy"></a>
+    <figcaption></figcaption>
+  </figure>
+  <ul class="tags">
+    <li>React Native</li><li>TypeScript</li><li>QuickJS</li><li>SQLite</li>
+  </ul>
+  <div class="links">
+    <a class="btn" href="">GitHub</a>
+  </div>
+</section>
+-->
+
 <section class="project" id="asv">
   <h2>ASV Robotics</h2>
-  <p class="meta">Autonomous snow-clearing robot · Perception &amp; Vision Developer · 2025 – 2026</p>
+  <p class="meta">Autonomous snow-clearing robot · Perception &amp; Vision Developer, 4-person team · 2025 – 2026</p>
+  <p class="headline">A tracked robot prototype meant to clear snow on its own. I worked on getting its camera and controller talking to ROS 2, and on visual mapping.</p>
+  <div class="steps">
+    <figure>
+      <a href="img/asv-robot.jpg"><img class="top" src="img/asv-robot.jpg" alt="Tracked robot prototype with an OAK-D stereo camera on a gimbal and a Jetson board stacked on top." loading="lazy"></a>
+      <figcaption><strong>Robot.</strong> The tracked prototype, with the OAK-D camera and Jetson I worked on.</figcaption>
+    </figure>
+    <figure>
+      <a href="img/asv-camera.jpg"><img src="img/asv-camera.jpg" alt="ROS 2 image viewer showing the live /oak/rgb/image_raw camera topic." loading="lazy"></a>
+      <figcaption><strong>Camera.</strong> The OAK-D image stream, live as a ROS 2 topic on the Jetson.</figcaption>
+    </figure>
+    <figure>
+      <a href="img/asv-firmware.jpg"><img src="img/asv-firmware.jpg" alt="Serial monitor showing continuous sensor readings from the ESP32 controller." loading="lazy"></a>
+      <figcaption><strong>Firmware.</strong> After the reflash, the ESP32 controller streams sensor data again.</figcaption>
+    </figure>
+  </div>
   <ul class="points">
-    <li>Reflashed ESP32 firmware to restore ROS 2 control</li>
-    <li>Integrated OAK-D stereo camera on a Jetson Orin Nano</li>
-    <li>Ran DROID-SLAM on workstation and in Unity simulation</li>
+    <li><strong>Brought the controller back under ROS 2.</strong> Rebuilt and reflashed the ESP32 firmware from the Jetson, fixing library and API breaks against the newer ESP32 toolchain.</li>
+    <li><strong>Connected the stereo camera.</strong> Streamed the OAK-D's images and motion data into ROS 2 on the Jetson, and exported its calibration for the vision code and the simulator.</li>
+    <li><strong>Tested visual mapping, then changed the plan.</strong> DROID-SLAM built maps on a workstation and in a Unity simulation, but needed more memory than the robot's Jetson has. I proposed localising from wheel and motion sensors first, and adding visual mapping after.</li>
+    <li><strong>Result:</strong> the team delivered a prototype driven from a phone, with a live camera view.</li>
   </ul>
   <ul class="tags">
     <li>ROS 2</li><li>Jetson</li><li>ESP32 / C++</li><li>PyTorch</li><li>Unity</li>
@@ -152,23 +204,70 @@
 <section class="project" id="ssr">
   <h2>Smart Service Request</h2>
   <p class="meta">Voice-driven work orders · Backend Developer, 3-person team · 2026</p>
+  <p class="headline">Press a button, describe the problem, and a work order is created and sent to the right team. I built the cloud backend behind the voice panel.</p>
   <figure>
-    <img src="img/ssr-dashboard.jpg" alt="Smart Service staff dashboard with voice-created work orders, priority and safety badges." loading="lazy">
+    <a href="img/ssr-panel.jpg"><img src="img/ssr-panel.jpg" alt="Prototype voice panel: a white box with an LCD, two status lights and a hold-to-talk button, next to a microphone and a speaker." loading="lazy"></a>
+    <figcaption>The team's Raspberry Pi voice panel: a hold-to-talk button, status lights, an LCD, a microphone and a speaker.</figcaption>
   </figure>
   <ul class="points">
-    <li>Speech to routed work order in ~4 seconds</li>
-    <li>Three-layer safety: AI never has the final say</li>
-    <li>Shown in a live public demo</li>
+    <li><strong>Speech to routed work order in about 4 seconds.</strong> The request is classified, a missing location is asked for, and the order goes to the right team's dashboard.</li>
+    <li><strong>AI never has the final say on safety.</strong> A keyword filter runs before the AI, and the workflow code can override it afterwards; the panel can only light LEDs, beep, show text or speak.</li>
+    <li><strong>Hardware and cloud built in parallel.</strong> I wrote the device–backend API contract and a mock server, so firmware and backend could be developed at the same time.</li>
+    <li><strong>Result:</strong> shown working end to end in a live public demo.</li>
   </ul>
   <ul class="tags">
     <li>Python</li><li>Azure Functions</li><li>Table Storage</li><li>pytest</li>
   </ul>
   <div class="links">
-    <a class="btn" href="https://github.com/JianningLi-Richard/SmartService">GitHub</a>  </div>
+    <a class="btn" href="https://github.com/JianningLi-Richard/SmartService">GitHub (team repo)</a>
+  </div>
 </section>
 
 </main>
 
 </div>
+<dialog class="viewer" aria-label="Image viewer">
+  <img alt="">
+  <button type="button" aria-label="Close">×</button>
+</dialog>
+<nav class="side" aria-label="Jump to project"></nav>
+<nav class="bar" aria-label="Jump to project"></nav>
+<script>
+  // Quick navigation: built from the top project list and shown once that list scrolls away.
+  // Wide screens get a side column; narrower screens get a bar pinned to the top.
+  const toc = document.querySelector('nav.toc');
+  const navs = [...document.querySelectorAll('nav.side, nav.bar')];
+  navs.forEach((n) => n.appendChild(toc.querySelector('ul').cloneNode(true)));
+  const quickLinks = navs.flatMap((n) => [...n.querySelectorAll('a')]);
+  new IntersectionObserver(([e]) => navs.forEach((n) => n.classList.toggle('shown', !e.isIntersecting))).observe(toc);
+  const sections = [...toc.querySelectorAll('a')].map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const markActive = () => {
+    const y = window.innerHeight * 0.35;
+    let current = sections[0];
+    for (const sec of sections) if (sec.getBoundingClientRect().top <= y) current = sec;
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = sections[sections.length - 1];
+    quickLinks.forEach((a) => {
+      const on = a.getAttribute('href') === '#' + current.id;
+      a.classList.toggle('active', on);
+      const ul = a.closest('nav.bar ul');
+      if (on && ul) ul.scrollLeft = a.offsetLeft - (ul.clientWidth - a.offsetWidth) / 2;
+    });
+  };
+  window.addEventListener('scroll', markActive, { passive: true });
+  markActive();
+
+  // Open figure links in place, so closing returns to the same spot on the page.
+  const viewer = document.querySelector('dialog.viewer');
+  const viewerImg = viewer.querySelector('img');
+  document.querySelectorAll('figure a[href^="img/"]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      viewerImg.src = a.getAttribute('href');
+      viewerImg.alt = a.querySelector('img')?.alt || '';
+      viewer.showModal();
+    });
+  });
+  viewer.addEventListener('click', () => viewer.close());
+</script>
 </body>
 </html>
